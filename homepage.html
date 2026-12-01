@@ -164,6 +164,9 @@ footer .inner{padding-block:12px 28px;display:flex;justify-content:space-between
 .nuke-inner{height:100%;border-radius:8px;background:linear-gradient(#3a3d3c,#232625);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .nuke-label{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#f2c200;white-space:nowrap}
 .nuke-btn{width:46px;height:46px;border-radius:50%;display:block;background:radial-gradient(circle at 35% 30%,#ff8a7a 0,#e3261b 38%,#9c120b 100%);box-shadow:0 5px 0 #5e0a06,0 7px 10px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.lockin .nuke-btn{background:radial-gradient(circle at 35% 30%,#9fd0ff 0,#2477e0 38%,#0d3f86 100%);box-shadow:0 5px 0 #08285a,0 7px 10px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,0,0,.35)}
+.lockin .nuke-btn:active{box-shadow:0 1px 0 #08285a,0 2px 4px rgba(0,0,0,.5)}
+.lockin .nuke-label{color:#7cc0ff}
 .nuke-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #5e0a06,0 2px 4px rgba(0,0,0,.5)}
 .nuke:not(.open) .nuke-btn{pointer-events:none}
 .nuke-cover{position:absolute;inset:0;padding:0 0 6px;border-radius:12px;cursor:pointer;transform-origin:top center;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(190,220,235,.28) 45%,rgba(255,255,255,.18));border:2px solid rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 2px 6px rgba(0,0,0,.25);color:#1b1b1b;font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;display:flex;align-items:flex-end;justify-content:center;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
@@ -231,8 +234,9 @@ nav .pill.done{background:var(--green);border-color:var(--green);color:#fff}
 #open{scroll-margin-top:72px}
 @media (max-width:700px){#open{scroll-margin-top:118px}}
 .late-foot .cp{font-family:var(--body)}
-.hero .nuke{position:absolute;top:22px;right:max(16px,env(safe-area-inset-right,0px));margin:0}
-@media (max-width:560px){.hero .nuke{top:12px;transform:scale(.6);transform-origin:top right}}
+.hero-btns{position:absolute;top:20px;right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:12px;transform:scale(.72);transform-origin:top right;z-index:2}
+.hero-btns .nuke{margin:0}
+@media (max-width:560px){.hero-btns{top:12px;gap:10px;transform:scale(.5)}}
 .why-lede{font-size:17px;line-height:1.65;max-width:68ch;margin:0 0 14px}
 .why-lede:last-child{margin-bottom:0}
 .reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
@@ -300,6 +304,28 @@ nav .pill.done{background:var(--green);border-color:var(--green);color:#fff}
 @media (prefers-reduced-motion:reduce){.tk-dot{animation:none}}
 @media (max-width:560px){.ticker{font-size:9.5px;padding:4px 10px 4px 8px;gap:6px}.ticker b{font-size:12px}}
 footer .inner{padding-bottom:64px}
+/* ski lift in the top-left corner of the map */
+.lift{position:absolute;left:0;top:10px;width:clamp(200px,40vw,470px);height:auto;max-width:100%;overflow:visible;pointer-events:none}
+.lift-snow{fill:url(#liftSnowFade)}
+.lift-ridge{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.lift-trees path{fill:var(--green)}
+.lift-towers path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.lift-cable{fill:none;stroke:var(--ink);stroke-width:1;opacity:.8}
+.lift-hut rect,.lift-hut path{fill:var(--accent);stroke:var(--ink);stroke-width:1}
+.lift-hut .lift-win{fill:var(--sun,#f0c062);stroke:none}
+#liftChairs .hang{stroke:var(--ink);stroke-width:1;fill:none}
+#liftChairs .seat{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round}
+#liftChairs .rider{fill:var(--blue)}
+#liftChairs .rider2{fill:var(--accent)}
+#liftChairs .head{fill:var(--ink)}
+#liftSkier .body{fill:var(--accent)}
+#liftSkier .ski{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+#liftSkier .spray{fill:var(--paper);stroke:var(--contour);stroke-width:.5}
+@media (min-width:561px){.hero .inner{padding-top:max(104px,calc(clamp(200px,40vw,470px) / 5 + 22px))}}
+@media (max-width:560px){.lift{top:14px;width:min(calc(100vw - 186px),240px)}}
+/* keep the red button clear of the title at every width */
+@media (min-width:561px){.hero-text{max-width:min(580px,calc(100% - 214px))}}
+@media (max-width:560px){.hero .inner{padding-top:76px}}
 </style>
 </head>
 <body>
@@ -321,6 +347,20 @@ footer .inner{padding-bottom:64px}
 <section class="hero">
   <svg class="topo" id="topo" aria-hidden="true"></svg>
   <div class="fade" aria-hidden="true"></div>
+  <svg class="lift" id="lift" viewBox="0 0 500 100" aria-hidden="true">
+    <defs><linearGradient id="liftSnowFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--surface);stop-opacity:1"/><stop offset=".5" style="stop-color:var(--surface);stop-opacity:.85"/><stop offset="1" style="stop-color:var(--surface);stop-opacity:0"/></linearGradient></defs>
+    <path class="lift-snow" d="M0,112 L0,94 L100,87 L200,76 L300,60 L400,40 L440,30 L470,25 L505,38 L545,72 L570,112 Z"/>
+    <path class="lift-ridge" d="M0,94 L100,87 L200,76 L300,60 L400,40 L440,30 L470,25 L505,38 L545,72"/>
+    <g class="lift-trees"><path d="M40,90 l5,-11 l5,11 z"/><path d="M52,91 l4,-9 l4,9 z"/><path d="M170,80 l5,-11 l5,11 z"/><path d="M182,81 l4,-9 l4,9 z"/><path d="M318,58 l4,-10 l4,10 z"/></g>
+    <g class="lift-towers"><path d="M130,85 V52 M124,52 H136"/><path d="M260,68 V35 M254,35 H266"/><path d="M380,44 V20 M374,20 H386"/></g>
+    <path class="lift-cable" d="M14,70 L452,14"/>
+    <path class="lift-cable" d="M14,76 L452,20"/>
+    <g class="lift-hut"><rect x="-6" y="68" width="26" height="20"/><path d="M-8,68 L7,58 L22,68 Z"/></g>
+    <g class="lift-hut"><rect x="444" y="12" width="30" height="16"/><path d="M441,12 L459,2 L477,12 Z"/><rect class="lift-win" x="452" y="16" width="6" height="5"/></g>
+    <g id="liftChairs"></g>
+    <g id="liftSkier"></g>
+  </svg>
+  
   <div class="inner gut">
     <div class="hero-text">
       <div class="eyebrow">RVU MCOM · Billings, Montana</div>
@@ -329,12 +369,21 @@ footer .inner{padding-bottom:64px}
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5,16.5 L21,21"/></svg><input id="q" type="search" placeholder="Search a lecture, like “vasculitis”" aria-label="Search lectures" autocomplete="off"></label>
       <div class="stats" id="stats"></div>
     </div>
-    <div class="nuke" id="nuke">
+    <div class="hero-btns">
+<div class="nuke" id="nuke" data-btn="tips">
   <div class="nuke-plate"><div class="nuke-inner">
     <span class="nuke-label">Do you want it?</span>
     <a class="nuke-btn" href="https://youtu.be/a_AwLfSoIl4?si=6wmURu4xkS1V3Lfk" target="_blank" rel="noopener" aria-label="Do you want it? Opens the Anki tips video"></a>
   </div></div>
-  <button class="nuke-cover" id="nukeCover" type="button" aria-expanded="false" aria-label="Lift the safety cover"><span>LIFT</span></button>
+  <button class="nuke-cover" type="button" aria-expanded="false" aria-label="Lift the safety cover"><span>LIFT</span></button>
+</div>
+<div class="nuke lockin" data-btn="lockin">
+  <div class="nuke-plate"><div class="nuke-inner">
+    <span class="nuke-label">Lock-In</span>
+    <a class="nuke-btn" href="https://www.youtube.com/watch?v=1N6xoukJYNE" target="_blank" rel="noopener" aria-label="Lock-In: opens the Lock-In video"></a>
+  </div></div>
+  <button class="nuke-cover" type="button" aria-expanded="false" aria-label="Lift the Lock-In safety cover"><span>LIFT</span></button>
+</div>
 </div>
 
   </div>
@@ -824,8 +873,7 @@ async function loadPlaylists(){
 }
 
 // ---------- red button ----------
-const nuke = $('nuke'), cover = $('nukeCover');
-cover.addEventListener('click', () => { const o = !nuke.classList.contains('open'); nuke.classList.toggle('open', o); cover.setAttribute('aria-expanded', o); });
+document.querySelectorAll('.nuke').forEach(n => { const c = n.querySelector('.nuke-cover'); c.addEventListener('click', () => { const o = !n.classList.contains('open'); n.classList.toggle('open', o); c.setAttribute('aria-expanded', o); }); });
 
 renderGrid(); renderOpen(); route(COURSES.some(c => '#' + c.slug === location.hash));
 
@@ -916,7 +964,7 @@ renderGrid(); renderOpen(); route(COURSES.some(c => '#' + c.slug === location.ha
     const sp = new DOMPoint(p.x, p.y).matrixTransform(ctm);
     if(sp.x < box.left + 40 || sp.x > box.right - 50 || sp.y < box.top + 60 || sp.y > box.bottom - 24) return false;
     if(box.width > 700 && sp.x < box.left + box.width*.45) return false;
-    for(const sel of ['.nuke', '.hero-text']){
+    for(const sel of ['.hero-btns', '.hero-text']){
       const r = document.querySelector(sel)?.getBoundingClientRect();
       if(r && sp.x > r.left - 30 && sp.x < r.right + 30 && sp.y > r.top - 50 && sp.y < r.bottom + 20) return false;
     }
@@ -947,6 +995,61 @@ renderGrid(); renderOpen(); route(COURSES.some(c => '#' + c.slug === location.ha
   new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(svg);
   document.addEventListener('visibilitychange', start);
   start();
+})();
+
+// ---------- ski lift: chairs ride up, empty chairs come down, a skier now and then ----------
+(function(){
+  const svg = document.getElementById('lift'); if(!svg) return;
+  const NS = 'http://www.w3.org/2000/svg', chairs = document.getElementById('liftChairs'), skierG = document.getElementById('liftSkier');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const UP = [[14,70],[452,14]], DOWN = [[452,20],[14,76]], N = 7, TRIP = 48000;
+  const G = [[0,94],[100,87],[200,76],[300,60],[400,40],[440,30],[470,25]];
+  const groundY = x => { for(let i = 1; i < G.length; i++){ if(x <= G[i][0]){ const [x0,y0] = G[i-1], [x1,y1] = G[i]; return y0 + (y1-y0)*(x-x0)/(x1-x0); } } return 25; };
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); (parent || chairs).appendChild(e); return e; };
+  const list = [];
+  for(let i = 0; i < N*2; i++){
+    const up = i < N, g = mk('g', {});
+    mk('path', {class:'hang', d:'M0,0 V9'}, g); mk('path', {class:'seat', d:'M-4,9 H4 M-4,9 V5'}, g);
+    if(up && i % 3 !== 2){ mk('rect', {class: i % 2 ? 'rider2' : 'rider', x:-3, y:3, width:4, height:6, rx:1.5}, g); mk('circle', {class:'head', cx:-1, cy:1.6, r:1.6}, g); }
+    list.push({g, up, off: (i % N) / N});
+  }
+  function place(t){
+    for(const c of list){
+      const k = ((t / TRIP) + c.off) % 1, [a,b] = c.up ? UP : DOWN;
+      const x = a[0] + (b[0]-a[0])*k, y = a[1] + (b[1]-a[1])*k;
+      c.g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+    }
+  }
+  if(reduce){ place(0); return; }
+  // skier: body, skis, spray
+  const sk = mk('g', {opacity:0}, skierG);
+  mk('rect', {class:'body', x:-2, y:-9, width:4, height:7, rx:1.5, transform:'rotate(-25)'}, sk);
+  mk('circle', {class:'head', cx:-3.5, cy:-10.5, r:1.8, fill:'var(--ink)'}, sk);
+  mk('path', {class:'ski', d:'M-7,0 L7,-1'}, sk);
+  const puffs = [0,1,2].map(() => mk('circle', {class:'spray', r:0, opacity:0}, skierG));
+  let run = null, nextRun = performance.now() + 3000, visible = true, running = false;
+  function frame(t){
+    if(!visible || document.hidden){ running = false; return; }
+    place(t);
+    if(!run && t > nextRun) run = {t0: t, dur: 5200 + Math.random()*1800};
+    if(run){
+      const k = (t - run.t0) / run.dur;
+      if(k >= 1){ run = null; sk.setAttribute('opacity', 0); puffs.forEach(p => p.setAttribute('opacity', 0)); nextRun = t + 7000 + Math.random()*7000; }
+      else {
+        const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2;
+        const x = 440 - 420*e, y = groundY(x) - 1;
+        const ang = Math.atan2(groundY(x + 4) - groundY(Math.max(0, x - 4)), 8) * 180 / Math.PI;
+        sk.setAttribute('opacity', k < .06 ? k/.06 : k > .94 ? (1-k)/.06 : 1);
+        sk.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+        puffs.forEach((p, i) => { const ph = ((t/260) + i/3) % 1; p.setAttribute('cx', x + 6 + ph*8); p.setAttribute('cy', y - 2 - ph*5); p.setAttribute('r', 1 + ph*2.2); p.setAttribute('opacity', (1-ph)*.9); });
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  function start(){ if(!running && visible && !document.hidden){ running = true; requestAnimationFrame(frame); } }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(svg);
+  document.addEventListener('visibilitychange', start);
+  place(performance.now()); start();
 })();
 </script>
 </body>
